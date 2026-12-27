@@ -4,6 +4,9 @@
 - People: made from [MakeHuman](http://www.makehumancommunity.org) data (through the ara3d-data package), CC0
 - Leaves, bark, grass and soil textures: [EZ-Tree](https://github.com/dgreenheck/ez-tree) by Daniel Greenheck, MIT licence (below)
 - Asphalt, plaster, concrete, brick, roofs, palm fronds, grass blades and clouds: generated for this game
+- Map: © OpenStreetMap contributors, ODbL
+- Building positions: Microsoft Global ML Building Footprints, ODbL
+- Tree cover: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0
 
 ## EZ-Tree licence
 

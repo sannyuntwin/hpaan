@@ -1,6 +1,6 @@
 # Hpa-An Drive
 
-A browser game and 3D map of Hpa-An, Kayin State, Myanmar, built from real map and terrain data. Drive and walk the real streets, cross the Thanlwin River, and find 52 places: 12 limestone caves you can walk into, pagodas, markets, universities and more.
+A browser game and 3D map of Hpa-An, Kayin State, Myanmar, built from real map and terrain data. Drive and walk the real streets, cross the Thanlwin River, and find 58 places: 12 limestone caves you can walk into, pagodas, markets, universities and more.
 
 ![Driving towards Mount Zwegabin in the game](preview_game.jpg)
 
@@ -55,7 +55,15 @@ You can also rent a scooter near the clock tower, or take a taxi from the map. T
 
 ## Earth view
 
-Press G, or open the map and choose Earth view. Drag to move, scroll or pinch to zoom, right-drag to turn and tilt, and tap a name to fly there. "Land here" puts you on the nearest road. Everything is drawn by the game from OpenStreetMap data; no satellite pictures are used.
+Press G, or open the map and choose Earth view. Drag to move, scroll or pinch to zoom, right-drag to turn and tilt, and tap a name to fly there. "Land here" puts you on the nearest road. Everything is drawn by the game from open map data; no satellite pictures are used.
+
+## Neighbourhoods
+
+Buildings stand where the real ones stand. They come from OpenStreetMap and from Microsoft's open building map. Trees stand where the ESA WorldCover map shows tree cover.
+
+To build this again: run `game/get_real_positions.ps1` (downloads the open data to `mapdata/real`), then `pip install numpy shapely rasterio`, then `python game/areas.py .` (writes `game/areas.bin`), then `python game/pack.py .`.
+
+Approximate: about 6,000 houses, mostly in the new eastern neighbourhood, are placed along the real streets because the open data is older than the houses. Building heights, single trees, the Zwekabin Stadium, the golf course and the creek are approximate too.
 
 ## Government buildings
 
