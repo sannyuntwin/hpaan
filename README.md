@@ -120,3 +120,11 @@ Saddan, Hai Sin (Saddan boat side), Kawgun, Yathaypyan, Bayin Nyi, Nat Ye Kan, K
 ## Kyone Htaw Waterfall
 
 The real waterfall is about 67 km north of Hpa-An, outside the map, so it is a separate small valley. Open the map (M) and press Taxi beside "Kyone Htaw Waterfall". Use the taxi there, or the map, to come back. The curved fall, green pool and golden rock shelf follow photos of the real place; the size and the land around it are made for the game.
+
+## How the people behave
+
+- Everybody has a reason to be outside: going home, or walking to a place that is open at that hour. They come out of houses and go back into houses.
+- They stop at the edge of a road, look, and cross when it is free. They walk around each other and around parked vehicles.
+- Some walk with a friend. Friends who meet stop to talk. Visitors walk around a sight, look at it, and leave after some time.
+- If somebody is knocked down, the nearest person runs to help.
+- There are few people and cars late at night. Stalls are closed from 11 pm to 5 am.
