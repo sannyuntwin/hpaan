@@ -1,6 +1,6 @@
 # Hpa-An Drive
 
-A browser game and 3D map of Hpa-An, Kayin State, Myanmar, built from real map and terrain data. Drive and walk the real streets, cross the Thanlwin River, and find 51 places: 12 limestone caves you can walk into, pagodas, markets, universities and more.
+A browser game and 3D map of Hpa-An, Kayin State, Myanmar, built from real map and terrain data. Drive and walk the real streets, cross the Thanlwin River, and find 52 places: 12 limestone caves you can walk into, pagodas, markets, universities and more.
 
 ![Driving towards Mount Zwegabin in the game](preview_game.jpg)
 
@@ -20,6 +20,7 @@ Everything is inside that one file, so there is nothing to install. It works wit
 | Shift | Run (on foot) |
 | Space | Jump (on foot) or handbrake (in a car) |
 | E | Talk, buy, look or ring a bell; near a football, kick (hold for a harder shot) |
+| G | Earth view: see everything from the sky, then land anywhere |
 | J | Things to do |
 | P | Take a photo |
 | T | Pass the time (sunrise, morning, afternoon, sunset, night) |
@@ -51,6 +52,10 @@ There are 32 things to do at 13 places. Press J to see the list.
 Monkeys live at Mount Zwegabin, Bayin Nyi, Yathaypyan and Kawgun. At the first two they follow you and may steal your snack.
 
 You can also rent a scooter near the clock tower, or take a taxi from the map. The steps, stalls and prices are invented for the game.
+
+## Earth view
+
+Press G, or open the map and choose Earth view. Drag to move, scroll or pinch to zoom, right-drag to turn and tilt, and tap a name to fly there. "Land here" puts you on the nearest road. Everything is drawn by the game from OpenStreetMap data; no satellite pictures are used.
 
 ## Government buildings
 
