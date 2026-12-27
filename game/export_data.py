@@ -1,15 +1,19 @@
 # Turns the map data into one compact file for the game (run inside Blender).
 import sys,re,json,gzip
 ROOT=sys.argv[-1]
-src=open(ROOT+'/build_hpaan.py',encoding='utf8').read().split('# ---- buildings')[0]
+# The big map (all caves) comes from build_hpaan_sights.py. The middle point stays the one of the first, smaller map, so
+# places that game.js knows by position (football fields, universities) stay where they are.
+src=open(ROOT+'/build_hpaan_sights.py',encoding='utf8').read().split('# ---- buildings')[0]
 a,b=src.split("bv,bf=[],[]; nb=0")
-src=a.replace("np.where(WM,LEV-2,LEV-.3)","np.where(WM,LEV-6,LEV-.5)").replace("==\'basin\')]","=='basin') or (e['type']=='way' and e.get('tags',{}).get('leisure')=='swimming_pool')]")
+src=a
+for old,new in(("LA,LO=(S+N)/2,(W+E)/2","LA,LO=16.8575,97.640"),("X0,Y0=-X1,-Y1","X0,Y0=xy(S,W)"),("NX,NY=960,930","NX,NY=1160,1120"),("np.where(WM,LEV-2,LEV-.3)","np.where(WM,LEV-6,LEV-.5)")):
+    assert src.count(old)==1,old; src=src.replace(old,new)
 exec(compile(src,'terrain','exec'))
 def tri(A,x,y):
     fx=np.clip((np.asarray(x,float)-X0)/(X1-X0)*(NX-1),0,NX-1.001); fy=np.clip((np.asarray(y,float)-Y0)/(Y1-Y0)*(NY-1),0,NY-1.001)
     i=fx.astype(int); j=fy.astype(int); u=fx-i; v=fy-j; a=A[j,i]; b=A[j,i+1]; c=A[j+1,i+1]; d=A[j+1,i]
     return np.where(u>=v,a+(b-a)*u+(c-b)*v,a+(d-a)*v+(c-d)*u)
-qx=lambda x:np.clip(np.rint((np.asarray(x)-X0)*4),0,65535).astype('<u2'); qy=lambda y:np.clip(np.rint((np.asarray(y)-Y0)*4),0,65535).astype('<u2'); qz=lambda z:np.clip(np.rint((np.asarray(z)+60)*80),0,65535).astype('<u2')
+qx=lambda x:np.clip(np.rint((np.asarray(x)-X0)*4),0,1e6).astype('<u4'); qy=lambda y:np.clip(np.rint((np.asarray(y)-Y0)*4),0,1e6).astype('<u4'); qz=lambda z:np.clip(np.rint((np.asarray(z)+60)*80),0,65535).astype('<u2')
 KL={}
 for c,(ks,wd) in enumerate(((('trunk','primary','secondary','trunk_link','primary_link'),11),(('tertiary','tertiary_link','unclassified'),7.5),(('residential','service','living_street'),5.5),(('track',),3.6),(('path','footway','steps'),2.2))):
     for k in ks: KL[k]=(c,wd)
@@ -80,8 +84,13 @@ for n,la,lo_,k,_ in ns['SIGHTS']:
     x,y=xy(la,lo_)
     if X0+20<x<X1-20 and Y0+20<y<Y1-20: sights.append([n,round(x,1),round(y,1),k])
 vill=[[t['name:en'],round(xy(e['lat'],e['lon'])[0]),round(xy(e['lat'],e['lon'])[1])] for e in els for t in[e.get('tags',{})] if e['type']=='node' and t.get('place') in('village','quarter') and t.get('name:en','').isascii() and t.get('name:en')]
-w=np.array(wv); arr={'H':qz(Z).ravel(),'C':np.rint(np.sqrt(np.clip(C[...,:3],0,1))*255).astype('u1').ravel(),'WV':np.stack([qx(w[:,0]),qy(w[:,1]),qz(w[:,2])],1).ravel(),'WI':np.array([i for f in wf for k in range(1,len(f)-1) for i in(f[0],f[k],f[k+1])],'<u4'),
- 'RM':np.array(RM,'<u2').ravel(),'RP':np.concatenate(RP).ravel(),'BM':np.array(BM,'<u2').ravel(),'BP':np.concatenate(BP).ravel(),'BI':np.array(BI,'u1')}
+w=np.array(wv)
+# heights and road points are stored as differences, split into byte planes, and colours at half detail: about 40% smaller
+def planes(a,n):
+    d=np.diff(a.astype(np.int64),axis=0,prepend=0); return np.concatenate([(d>>(8*k)&255).astype('u1').T.ravel() for k in range(n)])
+cc=(C[::2,::2,:3]+C[1::2,::2,:3]+C[::2,1::2,:3]+C[1::2,1::2,:3])/4
+arr={'dH':planes(qz(Z).T,2),'C2':(np.rint(np.sqrt(np.clip(cc,0,1))*255/3)*3).clip(0,255).astype('u1').ravel(),'WV':np.stack([qx(w[:,0]),qy(w[:,1]),qz(w[:,2])],1).ravel(),'WI':np.array([i for f in wf for k in range(1,len(f)-1) for i in(f[0],f[k],f[k+1])],'<u4'),
+ 'RM':np.array(RM,'<u2').ravel(),'dRP':planes(np.concatenate(RP),3),'BM':np.array(BM,'<u2').ravel(),'BP':np.concatenate(BP).ravel(),'BI':np.array(BI,'u1')}
 hd={'X0':X0,'Y0':Y0,'X1':X1,'Y1':Y1,'NX':NX,'NY':NY,'names':names,'marks':marks,'sights':sights,'vill':vill,'arr':{}}; blob=b''
 for k,v in arr.items():
     blob+=b'\0'*(-len(blob)%4); hd['arr'][k]=[v.dtype.str[1:],len(blob),int(v.size)]; blob+=v.tobytes()

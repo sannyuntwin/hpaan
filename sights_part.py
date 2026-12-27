@@ -6,7 +6,8 @@ SIGHTS=[('Shweyinhmyaw Pagoda',16.89394,97.63116,'pin',None),('Hpa-An Clock Towe
 ('Mount Zwegabin',16.82413,97.66830,'pin',500),('Kyauk Ka Lat Pagoda',16.81831,97.64069,'pin',350),('Chan Thar Gyi Temple',16.81651,97.64120,'pin',None),('Chit Thu Myaing Resort',16.80861,97.64797,'pin',300),
 ('Lumbini Garden',16.80808,97.67352,'buddhas',300),('Kawgun Cave',16.82313,97.58568,'cave',350),('Shwe Kyar Pwint Cave',16.81275,97.58615,'cave',300),('Yathaypyan Cave',16.83516,97.57020,'cave',500),
 ('Kaw Ka Taung Cave',16.82827,97.70594,'cave',300),('Lakkana Village',16.83035,97.71332,'pin',1150),('Yae Ta Khon Pool',16.78984,97.68716,'pin',300),('Buddha Valley',16.77558,97.70089,'pin',300),
-('Saddan Cave',16.74006,97.71836,'cave',350),('Saddan Cave (boat side)',16.74341,97.71521,'cave',None),('Mount Taung Wine',16.90529,97.75031,'stupa',500),('Eait Hsar Tha Ya Cave',16.90327,97.75715,'cave',None),('Bayin Nyi Cave',16.97124,97.49397,'cave',400)]
+('Saddan Cave',16.74006,97.71836,'cave',350),('Hai Sin Cave (Saddan boat side)',16.74341,97.71521,'cave',None),('Mount Taung Wine',16.90529,97.75031,'stupa',500),('Eait Hsar Tha Ya Cave',16.90327,97.75715,'cave',None),('Bayin Nyi Cave',16.97124,97.49397,'cave',400),('Nat Ye Kan Cave',16.97364,97.49381,'cave',None),
+('Htaung Wi Cave',16.84200,97.62167,'cave',300),('Padamya Cave',16.82833,97.70839,'cave',None)]
 cS,cF,cN=coll('Sight models'),coll('Sight signs - far view'),coll('Sight signs - close view')
 def emat(n,c,e): m=mat(n,c); q=m.node_tree.nodes['Principled BSDF']; q.inputs['Emission Color'].default_value=(*c,1); q.inputs['Emission Strength'].default_value=e; return m
 M_txt=emat('Sign text',(1,1,.95),1.0); M_pan=emat('Sign board',(.015,.035,.08),.2); M_pin=emat('Sign pin',(.75,.04,.03),.5); M_dark=mat('Cave dark',(.004,.004,.005),1)

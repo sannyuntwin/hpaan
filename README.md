@@ -1,6 +1,6 @@
 # Hpa-An Drive
 
-A browser game and 3D map of Hpa-An, Kayin State, Myanmar, built from real map and terrain data. Drive and walk the real streets, cross the Thanlwin River, and find the town's famous places and universities.
+A browser game and 3D map of Hpa-An, Kayin State, Myanmar, built from real map and terrain data. Drive and walk the real streets, cross the Thanlwin River, and find 41 places: 12 limestone caves you can walk into, pagodas, markets, universities and more.
 
 ![Driving towards Mount Zwegabin in the game](preview_game.jpg)
 
@@ -20,7 +20,7 @@ Everything is inside that one file, so there is nothing to install. It works wit
 | Shift | Run (on foot) |
 | Space | Jump (on foot) or handbrake (in a car) |
 | E | Kick a football; hold for a harder shot |
-| M | Open the map; click a place to get directions |
+| M | Open the map; click a place to get directions (orange dots are caves) |
 | C | Change camera; drag the mouse to look around |
 | R | Go back to the road |
 | H / N | Horn / sound on or off |
@@ -56,8 +56,19 @@ Pack the files in `game/` into `Hpa-An Drive.html` (needs Python 3). `game.js` h
 python game/pack.py "C:\path\to\hpaan"
 ```
 
+To change the map area or add a place, edit `sights_part.py`, then rebuild `game/data.bin` before packing:
+
+```
+blender -b -P game/export_data.py -- "C:\path\to\hpaan"
+```
+
+## Caves
+
+Saddan, Hai Sin (Saddan boat side), Kawgun, Yathaypyan, Bayin Nyi, Nat Ye Kan, Kaw Ka Taung, Padamya, Htaung Wi, Bat Cave, Shwe Kyar Pwint and Eait Hsar Tha Ya. The cliffs and halls are artistic models, not surveys of the real caves.
+
 ## Credits
 
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL)
 - Heights: Terrain Tiles
+- Positions of Htaung Wi, Padamya and Nat Ye Kan caves: [Temple Caves in Kayin and Mon Province Myanmar](https://www.researchgate.net/publication/391670351_Temple_Caves_in_Kayin_and_Mon_Province_Myanmar)
 - Textures, plants and people: see [game/CREDITS.md](game/CREDITS.md)
