@@ -128,3 +128,9 @@ The real waterfall is about 67 km north of Hpa-An, outside the map, so it is a s
 - Some walk with a friend. Friends who meet stop to talk. Visitors walk around a sight, look at it, and leave after some time.
 - If somebody is knocked down, the nearest person runs to help.
 - There are few people and cars late at night. Stalls are closed from 11 pm to 5 am.
+
+## Leaving the road
+
+- Off the road the ground is soft: the vehicle slows down (car about 40 km/h), shakes, makes dust and leaves wheel marks. With only the wheels of one side on the grass, the car pulls to that side.
+- The game says that you are off the road, and how far away and on which side the road is. If you are stuck, press R.
+- Other vehicles stay on the road. If you push one onto the grass, it steers back to its lane.
