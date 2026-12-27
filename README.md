@@ -19,13 +19,29 @@ Everything is inside that one file, so there is nothing to install. It works wit
 | F | Get out, or get into a nearby vehicle |
 | Shift | Run (on foot) |
 | Space | Jump (on foot) or handbrake (in a car) |
-| E | Kick a football; hold for a harder shot |
+| E | Talk, buy, look or ring a bell; near a football, kick (hold for a harder shot) |
+| J | Things to do |
+| P | Take a photo |
+| T | Pass the time (sunrise, morning, afternoon, sunset, night) |
 | M | Open the map; click a place to get directions (orange dots are caves) |
 | C | Change camera; drag the mouse to look around |
 | R | Go back to the road |
 | H / N | Horn / sound on or off |
 
 The start screen shows the touch controls on phones and tablets.
+
+## Things to do
+
+There are 18 things to do at six places. Press J to see the list.
+
+- **Kan Thar Yar Lake:** walk the bridge, buy a snack, chat with a local, watch the sunrise
+- **Mount Zwegabin:** climb to the top, ring the bell, see the sunrise
+- **Kyauk Ka Lat Pagoda:** cross the footbridge, climb the steps, photograph the view
+- **Kawgun Cave:** see the carvings and the great Buddha, climb to the viewpoint
+- **Bat Cave:** go by boat, watch the bats fly out at dusk
+- **Morning Market:** buy breakfast and woven Karen cloth, take a photo
+
+You can also rent a scooter near the clock tower, or take a taxi from the map. The steps, stalls and prices are invented for the game.
 
 ## What's in this project
 
@@ -50,7 +66,7 @@ blender -b -P build_hpaan.py -- "C:\path\to\hpaan"
 blender -b -P build_hpaan_sights.py -- "C:\path\to\hpaan"
 ```
 
-Pack the files in `game/` into `Hpa-An Drive.html` (needs Python 3). `game.js` holds the world and the driving, `real.js` draws the picture, and `textures/` holds the surface images:
+Pack the files in `game/` into `Hpa-An Drive.html` (needs Python 3). `game.js` holds the world and the driving, `real.js` draws the picture, `do.js` holds the activities, and `textures/` holds the surface images:
 
 ```
 python game/pack.py "C:\path\to\hpaan"
