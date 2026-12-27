@@ -1,0 +1,21 @@
+# Temporary copies of the project
+scratch-*/
+
+# Python
+__pycache__/
+*.pyc
+
+# Blender backups
+*.blend[0-9]*
+
+# Generated test files
+game/test_phone.html
+/sheet_*.png
+
+# Private settings
+.env
+
+# Windows and macOS
+Thumbs.db
+desktop.ini
+.DS_Store
