@@ -59,11 +59,11 @@ Press G, or open the map and choose Earth view. Drag to move, scroll or pinch to
 
 ## Neighbourhoods
 
-Buildings stand where the real ones stand. They come from OpenStreetMap and from Microsoft's open building map. Trees stand where the ESA WorldCover map shows tree cover.
+Buildings stand where the real ones stand. They come from OpenStreetMap and from Microsoft's open building map. Trees stand where the ESA WorldCover map shows tree cover. Lakes and flooded fields around the sights come from the same map.
 
 To build this again: run `game/get_real_positions.ps1` (downloads the open data to `mapdata/real`), then `pip install numpy shapely rasterio`, then `python game/areas.py .` (writes `game/areas.bin`), then `python game/pack.py .`.
 
-Approximate: about 24,000 houses are placed along the real streets, in the new eastern neighbourhood and in villages under trees, because the open data misses many houses there. Building heights, single trees, the Zwekabin Stadium, the golf course, the airport runway, the creek and its north channel (`game/creek.json`) and the ponds (`game/ponds.json`) are approximate too.
+Approximate: about 28,000 houses are placed along the real streets, in the new eastern neighbourhood in villages under trees and around the sights, because the open data misses many houses there. Building heights, single trees, the Zwekabin Stadium, the golf course, the airport runway, the creek and its north channel (`game/creek.json`) and the ponds (`game/ponds.json`) are approximate too.
 
 ## Government buildings
 

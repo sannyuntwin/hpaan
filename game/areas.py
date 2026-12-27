@@ -31,12 +31,14 @@ rect=lambda a,b,c,d:box(a,c,b,d)
 EAST=[rect(4313,4957,-2490,-1180),rect(4393,4962,-3560,-2720),rect(4318,4751,-2700,-2500)]  # new wards: the building data is older than the houses
 own=[rect(4469,4710,-2530,-2210),rect(4328,4469,-2500,-2200),rect(654,1047,-2520,-2080)]    # stadium, its neighbours and the campus are modelled by hand
 PN=lambda *l:Polygon([(-262.6+a*6.34,-7655.4+b*6.34) for a,b in l]);PS=lambda *l:Polygon([(1223.2+a*3.52,-307.2+b*3.52) for a,b in l])
-water=[LineString([(a[0],a[1]),(b[0],b[1])]).buffer(max(a[2],b[2])*.55+min(a[2],b[2])*.45) for l in json.load(open(ROOT+'/game/creek.json')) for a,b in zip(l,l[1:])]+[Polygon(l).buffer(5) for l in json.load(open(ROOT+'/game/ponds.json'))]
+water=[LineString([(a[0],a[1]),(b[0],b[1])]).buffer(max(a[2],b[2])*.55+min(a[2],b[2])*.45) for l in json.load(open(ROOT+'/game/creek.json')) for a,b in zip(l,l[1:])]+[Polygon(l).buffer(5) for l,_ in json.load(open(ROOT+'/game/ponds.json'))]
 RUN=LineString([(4137,-4625),(3389,-3446)]).buffer(48); water.append(RUN)
 # villages under trees, where the building data misses most houses: (area, chance next to the street, chance in the second row)
 FILL=[(PS((640,55),(840,75),(1065,125),(1100,260),(1065,420),(1105,560),(1115,700),(1235,832),(1100,790),(1020,735),(900,610),(835,440),(780,290),(640,205)),.8,.5),(PS((1190,90),(1260,60),(1350,340),(1480,370),(1620,440),(1720,560),(1880,740),(1840,760),(1660,600),(1560,480),(1330,400),(1240,260)),.55,.2),(PS((1080,395),(1330,395),(1400,520),(1340,700),(1230,740),(1120,690),(1120,560)),.5,.2),(PS((590,80),(700,120),(700,280),(560,280)),.5,.3),
  (PN((440,60),(520,100),(590,200),(640,300),(640,470),(560,560),(520,660),(440,690),(385,700),(400,560),(440,430)),.55,.25),(PN((640,285),(900,285),(1040,480),(900,480),(860,700),(740,700),(720,480),(640,470)),.7,.45),(PN((915,0),(1200,0),(1200,72),(915,72)),.7,.5),(PN((1145,170),(1258,170),(1258,310),(1145,310)),.6,.3),(PN((1190,310),(1262,310),(1262,500),(1190,480)),.7,.4),(PN((1005,310),(1190,310),(1190,480),(1060,450),(1005,430)),.16,.08),(PN((1000,72),(1235,72),(1235,195),(1000,195)),.08,.03),(PN((1255,295),(1700,295),(1700,335),(1255,335)),.4,.15),(PN((740,690),(1100,690),(1660,590),(1910,580),(1910,620),(1670,640),(1300,800),(1100,827),(740,827)),.55,.2)]
 FT=STRtree([f[0] for f in FILL])
+# around the sights: more houses on village streets, but only near real ones
+SIGHT=[(8250,12850,1900),(74,4337,1700),(3571,5469,1700),(2200,3400,1500),(-5760,4300,1900),(12000,-5200,1900),(-3000,976,1500),(-7300,2473,1900),(-15300,-12600,1500),(7100,3200,1900),(-15560,-12589,1500)]
 ds=rasterio.open(REAL+'/landcover.tif'); w=from_bounds(97.483,16.722,97.768,16.99,ds.transform); L=ds.read(1,window=w); T=ds.window_transform(w)
 cover=lambda x,z:L[min(L.shape[0]-1,max(0,int((16.8575-z/KY-T.f)/T.e))),min(L.shape[1]-1,max(0,int((x/KX+97.64-T.c)/T.a)))]
 RT,OT,WT=STRtree(roads),STRtree(osm),STRtree(water)
@@ -73,7 +75,7 @@ for i,p in enumerate(real):
             if j!=i and keep[j] and p.intersection(real[j]).area>.25*min(p.area,real[j].area): keep[j if real[j].area<p.area else i]=False
 real=[p for p,k in zip(real,keep) if k]; print('real buildings',len(real),'left out: same as OpenStreetMap',st['osm'],', in a road',st['road'],', own sites',st['site'])
 # new wards only: houses along the real streets where the pictures of the data are too old
-allb=osm+real; AT=STRtree(allb); HT,NT=STRtree(home),STRtree(no); added=[]; grid={}
+allb=osm+real; AT=STRtree(allb); near=lambda x,z:sum(allb[i].centroid.distance(Point(x,z))<75 for i in AT.query(Point(x,z).buffer(75))); HT,NT=STRtree(home),STRtree(no); added=[]; grid={}
 for ln,wd,h in zip(roads,rw,rh):
     big=h in('trunk','primary','secondary')
     if not big and h not in('residential','unclassified','tertiary','living_street','service'): continue
@@ -89,6 +91,7 @@ for ln,wd,h in zip(roads,rw,rh):
                 x=a[0]+ux*(s+W/2)-uz*o*sd; z=a[1]+uz*(s+W/2)+ux*o*sd; s+=W+1.8+random.random()*3; pt=Point(x,z)
                 east=any(r.contains(pt) for r in EAST)
                 f=max((FILL[i][1+row] for i in FT.query(pt) if FILL[i][0].contains(pt)),default=0)
+                if not f and not east and h not in('service',) and any(math.hypot(x-a,z-b)<c for a,b,c in SIGHT) and near(x,z)>=3: f=(.5,.22)[row]
                 if not(-16400<x<13200 and -14000<z<14500) or big and not f or not(east or f or cover(x,z)==50) or random.random()>(.9 if east and not row else .6 if east else f or (.55 if not row else .25)): continue
                 if any(s_.contains(pt) for s_ in own) or any(no[i].contains(pt) for i in NT.query(pt)) or any(water[i].distance(pt)<12 for i in WT.query(pt.buffer(13))): continue
                 p=affinity.translate(affinity.rotate(box(-W/2,-D/2,W/2,D/2),math.degrees(math.atan2(uz,ux)),origin=(0,0)),x,z); m=p.buffer(1.0 if east else 4 if f else 17)
