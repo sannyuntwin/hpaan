@@ -116,3 +116,7 @@ Saddan, Hai Sin (Saddan boat side), Kawgun, Yathaypyan, Bayin Nyi, Nat Ye Kan, K
 - Heights: Terrain Tiles
 - Positions of Htaung Wi, Padamya and Nat Ye Kan caves: [Temple Caves in Kayin and Mon Province Myanmar](https://www.researchgate.net/publication/391670351_Temple_Caves_in_Kayin_and_Mon_Province_Myanmar)
 - Textures, plants and people: see [game/CREDITS.md](game/CREDITS.md)
+
+## Kyone Htaw Waterfall
+
+The real waterfall is about 67 km north of Hpa-An, outside the map, so it is a separate small valley. Open the map (M) and press Taxi beside "Kyone Htaw Waterfall". Use the taxi there, or the map, to come back. The curved fall, green pool and golden rock shelf follow photos of the real place; the size and the land around it are made for the game.
