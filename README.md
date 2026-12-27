@@ -32,10 +32,10 @@ The start screen shows the touch controls on phones and tablets.
 
 ## Things to do
 
-There are 31 things to do at 13 places. Press J to see the list.
+There are 32 things to do at 13 places. Press J to see the list.
 
 - **Kan Thar Yar Lake:** walk the bridge, buy a snack, chat with a local, watch the sunrise
-- **Mount Zwegabin:** climb to the top, ring the bell, see the sunrise
+- **Mount Zwegabin:** climb to the top, ring the bell, see the sunrise, photograph the monkeys
 - **Kyauk Ka Lat Pagoda:** cross the footbridge, climb the steps, photograph the view, feed the fish
 - **Kawgun Cave:** see the carvings and the great Buddha, climb to the viewpoint
 - **Bat Cave:** go by boat, climb to the viewing platform, watch the bats fly out at dusk
@@ -47,6 +47,8 @@ There are 31 things to do at 13 places. Press J to see the list.
 - **Bayin Nyi Cave:** bathe in the hot spring
 - **Shweyinhmyaw Pagoda:** find the frog and the dragon, watch the sun set by the river
 - **Kaw Ka Taung Cave:** walk beside the line of monks, give a donation
+
+Monkeys live at Mount Zwegabin, Bayin Nyi, Yathaypyan and Kawgun. At the first two they follow you and may steal your snack.
 
 You can also rent a scooter near the clock tower, or take a taxi from the map. The steps, stalls and prices are invented for the game.
 
