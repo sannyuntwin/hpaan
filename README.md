@@ -32,14 +32,21 @@ The start screen shows the touch controls on phones and tablets.
 
 ## Things to do
 
-There are 18 things to do at six places. Press J to see the list.
+There are 31 things to do at 13 places. Press J to see the list.
 
 - **Kan Thar Yar Lake:** walk the bridge, buy a snack, chat with a local, watch the sunrise
 - **Mount Zwegabin:** climb to the top, ring the bell, see the sunrise
-- **Kyauk Ka Lat Pagoda:** cross the footbridge, climb the steps, photograph the view
+- **Kyauk Ka Lat Pagoda:** cross the footbridge, climb the steps, photograph the view, feed the fish
 - **Kawgun Cave:** see the carvings and the great Buddha, climb to the viewpoint
-- **Bat Cave:** go by boat, watch the bats fly out at dusk
+- **Bat Cave:** go by boat, climb to the viewing platform, watch the bats fly out at dusk
 - **Morning Market:** buy breakfast and woven Karen cloth, take a photo
+- **Saddan Cave:** walk through the hill to a hidden lake, take a canoe out
+- **Lumbini Garden:** walk between the rows of Buddhas
+- **Mount Taung Wine:** hike the steps to the top
+- **Yathaypyan Cave:** walk the skywalk, photograph the monkeys
+- **Bayin Nyi Cave:** bathe in the hot spring
+- **Shweyinhmyaw Pagoda:** find the frog and the dragon, watch the sun set by the river
+- **Kaw Ka Taung Cave:** walk beside the line of monks, give a donation
 
 You can also rent a scooter near the clock tower, or take a taxi from the map. The steps, stalls and prices are invented for the game.
 
