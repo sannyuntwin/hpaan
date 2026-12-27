@@ -63,7 +63,7 @@ Buildings stand where the real ones stand. They come from OpenStreetMap and from
 
 To build this again: run `game/get_real_positions.ps1` (downloads the open data to `mapdata/real`), then `pip install numpy shapely rasterio`, then `python game/areas.py .` (writes `game/areas.bin`), then `python game/pack.py .`.
 
-Approximate: about 6,000 houses, mostly in the new eastern neighbourhood, are placed along the real streets because the open data is older than the houses. Building heights, single trees, the Zwekabin Stadium, the golf course and the creek are approximate too.
+Approximate: about 24,000 houses are placed along the real streets, in the new eastern neighbourhood and in villages under trees, because the open data misses many houses there. Building heights, single trees, the Zwekabin Stadium, the golf course, the airport runway, the creek and its north channel (`game/creek.json`) and the ponds (`game/ponds.json`) are approximate too.
 
 ## Government buildings
 
