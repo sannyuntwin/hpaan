@@ -1,1 +1,0 @@
-[out:json][timeout:80][bbox:16.725,97.485,16.985,97.765];(way[highway];way[railway];way[natural];relation[natural];way[waterway];way[landuse];relation[landuse];way[leisure];way[amenity=place_of_worship];node[place];node[natural=peak];node[amenity=place_of_worship];node[building=pagoda];);out geom;

@@ -1,1 +1,0 @@
-[out:json][timeout:80][bbox:16.725,97.485,16.985,97.765];(way[building];relation[building];);out geom;
