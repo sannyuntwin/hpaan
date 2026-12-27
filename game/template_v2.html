@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hpa-An Drive</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1b2622;color:#f6f1e4;font:15px/1.4 "Trebuchet MS","Segoe UI",sans-serif;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}.hud{position:fixed;pointer-events:none;text-shadow:0 1px 3px #000a}
+#mini{left:20px;bottom:20px;width:210px;height:210px;border-radius:50%;border:3px solid #f6f1e4;box-shadow:0 2px 14px #0008}
+#speed{right:26px;bottom:18px;text-align:right}#speed b{font-size:60px;line-height:1;font-variant-numeric:tabular-nums}#speed span{display:block;opacity:.85}
+#where{left:246px;bottom:28px;font-size:19px;font-weight:bold}#where small{display:block;font-weight:normal;font-size:14px;opacity:.9}
+#found{right:26px;top:18px;text-align:right;font-weight:bold}#found small{display:block;font-weight:normal;opacity:.9}
+#hint{left:50%;bottom:33%;transform:translateX(-50%);font-size:20px;font-weight:bold}
+#toast{left:50%;top:22%;width:90%;transform:translateX(-50%);font-size:clamp(18px,2.6vw,28px);font-weight:bold;text-align:center;opacity:0;transition:opacity .4s}
+.tag{position:fixed;left:0;top:0;pointer-events:none;white-space:nowrap;background:#12303acc;padding:2px 9px;border-radius:4px;font-size:13px;will-change:transform}.tag.go{background:#b3321f}.tag.done{background:#8a6a12cc}
+#start,#map{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#start{background:linear-gradient(#0d1c1ecc,#0d1c1e77 45%,#0d1c1edd)}#start div{max-width:560px;padding:24px}
+h1{font-size:62px;line-height:1;margin:0 0 10px;letter-spacing:-1px}#start p{font-size:17px;margin:0 0 18px}
+table{border-spacing:0 5px;margin-bottom:20px}td:first-child{font-weight:bold;padding-right:22px;color:#ffd27a}
+button{font:bold 19px "Trebuchet MS",sans-serif;color:#1b1408;background:#ffbf47;border:0;border-radius:6px;padding:12px 34px;cursor:pointer}button:hover{background:#ffd27a}button:focus-visible{outline:3px solid #fff}button:disabled{opacity:.6;cursor:default}
+#map{display:none;background:#0d1c1ee6;gap:22px}#map canvas{height:92vh;border-radius:6px;cursor:pointer}#list{max-height:92vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff55 transparent;width:290px}#list h2{margin:0 0 4px;font-size:22px}
+#list a{display:flex;justify-content:space-between;gap:10px;padding:6px 9px;border-radius:4px;cursor:pointer}#list a:hover{background:#ffffff22}#list a.done{color:#ffd27a}#list span{opacity:.75;white-space:nowrap}
+#credit{right:8px;bottom:2px;font-size:11px;opacity:.75}
+</style></head><body><canvas id="gl"></canvas><div id="tags"></div>
+<canvas id="mini" class="hud" width="420" height="420"></canvas><div id="where" class="hud"></div><div id="speed" class="hud"><b>0</b><span>km/h</span></div>
+<div id="found" class="hud"></div><div id="hint" class="hud"></div><div id="toast" class="hud" role="status"></div><div id="credit" class="hud">Map data © OpenStreetMap contributors (ODbL)</div>
+<div id="map"><canvas id="big"></canvas><div id="list"></div></div>
+<div id="start"><div><h1>Hpa-An Drive</h1><p>Drive and walk the real streets of Hpa-an, cross the Thanlwin River and find all the famous places.</p>
+<table><tr><td>W A S D / arrows</td><td>Drive, or walk when on foot</td></tr><tr><td>F</td><td>Get out, or get into any vehicle close by</td></tr><tr><td>Shift / Space</td><td>On foot: run / jump. In a car, Space is the handbrake</td></tr><tr><td>M</td><td>Map: click a place to get directions</td></tr><tr><td>C</td><td>Change camera (drag the mouse to look around)</td></tr><tr><td>R</td><td>Go back to the road</td></tr><tr><td>H / N</td><td>Horn / sound on or off</td></tr></table>
+<button id="go" disabled>Loading Hpa-an…</button></div></div>
+<script id="data" type="application/octet-stream">@@DATA@@</script>
+<script>@@JS@@</script></body></html>

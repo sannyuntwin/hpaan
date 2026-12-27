@@ -1,0 +1,1 @@
+[out:json][timeout:25][bbox:16.62,97.38,17.08,97.88];(nwr[amenity~"^(university|college|research_institute|training)$"];nwr[building~"^(university|college)$"];nwr[office=educational_institution];nwr[landuse=education];);out geom;

@@ -1,0 +1,1 @@
+[out:json][timeout:25][bbox:16.62,97.38,17.08,97.88];(nwr[name~"universit|college|institut|academy|training|တက္ကသိုလ်|ကောလိပ်|သင်တန်း",i];nwr["name:en"~"universit|college|institut|academy|training",i];);out geom;
