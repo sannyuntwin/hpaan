@@ -623,7 +623,7 @@ const SIT=(own,clear)=>{
  // seated Buddhas: x, z, the way they face, size, robe
  const sit=(g,x,z,h,s,robe,y=terrain(x,z)-.2)=>{const c=cos(h),n=sin(h),o0=g.n,f=T0.f;for(let i=0;i<T0.n;i++){const q=i*7,o=i*28,a=f[q]*s,b=f[q+2]*s,N=T0.s[o+12]/127,M=T0.s[o+14]/127,gold=T0.u[o+16]==236&&T0.u[o+17]==178;g.v(x+a*c+b*n,y+f[q+1]*s,z-a*n+b*c,N*c+M*n,T0.s[o+13]/127,-N*n+M*c,0,gold&&robe?robe:[T0.u[o+16],T0.u[o+17],T0.u[o+18]])}for(const v of T0.i)g.i.push(v+o0);gC.add(x-3*s,z-3*s,x+3*s,z+3*s,[x,z,2.3*s,y+5*s,undefined,y-2])};
  const free=(x,z,r=2)=>!roadAt(x,z,1e9,r)&&!hitB(x,z,r,terrain(x,z)+.4)&&waterAt(x,z)<terrain(x,z)-.2;
- const NEW=DO.new_={};
+ const NEW=DO.new_={};{const s=S('Hpa-An Airport');s[1]=4120;s[2]=4598}
  // Hpa-Pu hill: concrete steps to a small golden pagoda on the top
  {let x=-1498,z=-5675,h=0;for(let a=-80;a<=80;a+=5)for(let b=-80;b<=80;b+=5){const y=terrain(-1498+a,-5675+b);if(y>h){h=y;x=-1498+a;z=-5675+b}}const c=[];for(let i=0;i<px.length;i+=2)if(segC[i]%8<4){const d=hypot(px[i]-x,pz[i]-z);if(d<900&&d>60&&terrain(px[i],pz[i])<45)c.push([d+terrain(px[i],pz[i])*2,d,px[i],pz[i]])}c.sort((a,b)=>a[0]-b[0]);let T=null;for(let i=0;i<c.length&&!T&&i<300;i+=10){const[,d,X,Z]=c[i];T=trail([X+(x-X)/d*6,Z+(z-Z)/d*6],[x+(X-x)/d*7,z+(Z-z)/d*7],{x:1e6,z:1e6,ux:1,uz:0,L:1,k:1})}
   if(T){const e=T[T.length-1],Y=h+.5;e[1]=Y;T[T.length-2][1]=max(T[T.length-2][1],Y-1.1);for(let i=0;i<T.length-1;i+=50)own(g=>stairs(g,T.slice(i,i+51),1.6,[186,180,164],null));own(g=>{deckDisc(x,Y,z,9);g.lathe(x,Y-6,z,[[9,0],[9,6],[0,6]],30,()=>[17,CON]);stupa(g,x,z,.95,YL,Y);for(let i=0;i<30;i++){const a=i/30*2*PI,b=(i+1)/30*2*PI,m=(a+b)/2,q=atan2(e[2]-z,e[0]-x);if(abs(atan2(sin(m-q),cos(m-q)))<.22)continue;const p=(t,k)=>[x+cos(t)*8.8,Y+k,z+sin(t)*8.8];stick(g,p(a,1),p(b,1),.05,.05,5,[240,238,230],0);stick(g,p(a,.5),p(b,.5),.03,.03,4,[240,238,230],0);stick(g,p(a,-.1),p(a,1.05),.06,.06,5,[240,238,230],0)}});TRAIL.hp=T;NEW.hp=[x,Y,z];clearing.push([x,z,32]);for(const p of T)clearing.push([p[0],p[2],2.8]);const s=S('Hpa-Pu Hill');s[1]=x;s[2]=-z}}
@@ -675,6 +675,7 @@ const VIEWS=[
 ['Nat Ye Kan Cave','cave'],
 ['Htaung Wi Cave','cave'],
 ['Padamya Cave','cave'],
+['Hpa-An Airport',4141,-4632,()=>[3763,18,-4035],44,1],
 ['Hpa-An River View Point',-1580.9,-3030.3,()=>[-1560,60,-5650],30,0]];
 function lookAt(x,z,y,tg,fov,n,msg){const d=hypot(tg[0]-x,tg[2]-z)||1;return{x,z,y,e:[x+(tg[0]-x)/d*2.5,y+2.3,z+(tg[2]-z)/d*2.5],t:tg,fov,n,msg}}
 function views(spot){DO.views=[];const add=(v,rd,low)=>{DO.views.push(v);spot(v.x,v.z,low||6,'enjoy the view (press P for a photo)',()=>{cam.yaw=atan2(v.t[0]-v.x,v.t[2]-v.z);cam.pit=0;DO.look=time||1e-3;DO.lookV=v;toast(v.msg||v.n)},{y:v.y,low:1})};
