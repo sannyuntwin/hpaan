@@ -49,12 +49,46 @@ function stall(g,x,z,h,kind,n){const y=max(terrain(x,z),terrain(x+1,z),terrain(x
  for(let i=0;i<2;i++)bx(-1.5+i*2.4,-.2,-.6,-.9+i*2.4,.38,-.1,23,[140,110,76]);{const p=P(0,2.12,.5);ball_(g,p,[.07,.09,.07],[255,214,140],7,0,7,5)}gC.add(x-3,z-3,x+3,z+3,[x,z,1.25,y+2]);const b=P(0,0,-.45);VD.push(Object.assign(newP({m:rnd()<.6?1:2}),{x:b[0],z:b[2],y,h,st:'vendor'}));const f=P(0,0,2);return[f[0],f[2],y]}
 // ---------- places: built once, after the ground, roads and caves are ready
 const PIER=[],TRAIL={};
+// Kan Thar Yar bridge: brown posts in the water, pale yellow posts, blue rails, and stepped brown roofs in one place
+function lakeBridge(g,spot){const[ax,az]=LK.a,[bx,bz]=LK.b,T=LK.T,ux=(bx-ax)/T,uz=(bz-az)/T,YL=[216,220,128],BL=[52,104,160],WH=[232,232,222],BR=[122,82,58],RF=[196,164,118],PL=[176,164,104];
+ const H=s=>{s=clamp(s,0,T);let i=min(LK.n-2,floor(s/T*(LK.n-1)));return mix(py[LK.k+i],py[LK.k+i+1],s/T*(LK.n-1)-i)},P=(s,v,y)=>[ax+ux*s-uz*v,y,az+uz*s+ux*v];
+ // a bar from s0 to s1 whose height follows the deck
+ const bar=(s0,s1,v0,v1,y0,y1,k,m=17,h=H)=>{const q=(s,v,y)=>P(s,v,h(s)+y),A=[q(s0,v0,y0),q(s1,v0,y0),q(s1,v1,y0),q(s0,v1,y0)],B=[q(s0,v0,y1),q(s1,v0,y1),q(s1,v1,y1),q(s0,v1,y1)];g.poly([B[3],B[2],B[1],B[0]],m,k);g.poly(A,m,k);for(let i=0;i<4;i++){const j=(i+1)%4;g.poly([A[j],A[i],B[i],B[j]],m,k)}};
+ const wall=(s0,s1,v0,v1,t)=>{const c=[P(s0,v0,0),P(s1,v0,0),P(s1,v1,0),P(s0,v1,0)],X=c.map(q=>q[0]),Z=c.map(q=>q[2]),B={p:new Float32Array(c.flatMap(q=>[q[0],q[2]])),t,x0:min(...X),x1:max(...X),z0:min(...Z),z1:max(...Z)};gB.add(B.x0-3,B.z0-3,B.x1+3,B.z1+3,B)};
+ const M=96,a0=M-3.9,a1=M+3.9,e0=M-11.8,e1=M+11.8,pile=(s,v,r=.17)=>{const b=P(s,v,0),t=terrain(b[0],b[2]);if(H(s)-t>.5)stick(g,[b[0],t-1,b[2]],[b[0],H(s)-.2,b[2]],r,r,7,BR,17)};
+ // deck: planks, white edge, brown beams
+ const ST=4.08,N=round(T/ST);for(let i=0;i<N;i++){const s=i*T/N,e=(i+1)*T/N;bar(s,e,-1.5,1.5,-.12,0,[158,146,124],23);for(const v of[-1,1]){const w=v*1.5;bar(s,e,min(w,w+v*.12),max(w,w+v*.12),-.16,.06,WH);bar(s,e,min(v*1.2,v*1.36),max(v*1.2,v*1.36),-.42,-.12,BR)}
+  if(!(s>a0-.6&&s<a1+.6)){pile(s,-1.28);pile(s,1.28);const b=P(s,0,H(s)-.3);if(b[1]-terrain(b[0],b[2])>.6)bar(s-.09,s+.09,-1.55,1.55,-.5,-.24,BR)}}
+ // rails
+ const rail=(s0,s1,v)=>{const n=max(1,round((s1-s0)/2.04)),w=v*1.52;for(let i=0;i<n;i++){const s=mix(s0,s1,i/n),e=mix(s0,s1,(i+1)/n);bar(s,e,w-.05,w+.05,.94,1.06,BL);for(const y of[.36,.66])bar(s,e,w-.025,w+.025,y,y+.06,BL);bar(s-.08,s+.08,w-.08,w+.08,-.1,.95,YL)}bar(s1-.08,s1+.08,w-.08,w+.08,-.1,.95,YL)};
+ for(const v of[-1,1]){rail(1.2,a0,v);rail(a1,T-1.2,v);for(const[p,q]of[[0,a0],[a1,T]])for(let s=p;s<q;s+=18){const e=min(q,s+18);wall(s,e,v*1.5,v*1.62,max(H(s),H(e))+1.5)}}
+ // two posts at each end keep cars off the bridge
+ for(const s of[.6,T-.6])for(const v of[-.62,.62]){bar(s-.1,s+.1,v-.1,v+.1,-.2,.85,YL);bar(s-.11,s+.11,v-.11,v+.11,.62,.74,BL);wall(s-.1,s+.1,v-.1,v+.1,H(s)+1.5)}
+ // roof with two slopes, ridge along the bridge; blue boards under the edge
+ const D0=H(M),flat=()=>D0,roof=(s0,s1,w,y,r,top=0)=>{y+=D0;r+=D0;const t=top/w,rt=mix(r,y,t),L=hypot(w-top,rt-y);for(const v of[-1,1]){const A=P(s0,v*w,y),B=P(s1,v*w,y),C=P(s1,v*top,rt),E=P(s0,v*top,rt),q=v>0?[A,B,C,E]:[B,A,E,C],U=[[0,0],[s1-s0,0],[s1-s0,L],[0,L]];g.poly(q,23,RF,.3,U);const dn=p=>[p[0],p[1]-.07,p[2]];g.poly([...q].reverse().map(dn),17,[120,96,70]);const f=[A,B].map(p=>[p[0],p[1]-.2,p[2]]);g.poly(v>0?[f[0],f[1],B,A]:[f[1],f[0],A,B],17,BL,0,null);g.poly(v>0?[f[1],f[0],A,B]:[f[0],f[1],B,A],17,BL,0,null)}
+  for(const s of[s0,s1]){const q=[P(s,-w,y-.06),P(s,w,y-.06),P(s,top,rt-.03),P(s,-top,rt-.03)];const z=s==s0?q:[...q].reverse();if(top<.05)z.splice(z.indexOf(q[3]),1);g.poly(z,17,[96,82,64]);g.poly([...z].reverse(),17,[96,82,64])}};
+ // side roofs, each with a small one on top
+ for(const v of[-1,1]){const S=d=>M+v*d,R=(a,b,...o)=>roof(min(S(a),S(b)),max(S(a),S(b)),...o);R(3.6,12.3,2.35,2.95,4.15,.9);R(7.0,11.3,1.25,3.75,4.75);for(const d of[7.6,11.6])for(const w of[-1.52,1.52]){const s=S(d);bar(s-.11,s+.11,w-.11,w+.11,-.2,3.25,YL);pile(s,w)}for(const w of[-1.52,1.52])bar(min(S(3.9),S(11.7)),max(S(3.9),S(11.7)),w-.06,w+.06,2.9,3.05,BL)}
+ // the wide middle room under three roofs
+ const F=.16,W=3.1;bar(a0,a1,-W,W,-.2,F,[166,150,124],23,flat);for(const v of[-1,1]){bar(a0-.1,a1+.1,min(v*W,v*W+v*.14),max(v*W,v*W+v*.14),-.26,F+.06,WH,17,flat);bar(a0,a1,min(v*2.7,v*2.9),max(v*2.7,v*2.9),-.6,-.2,BR,17,flat)}
+ deckSeg(P(a0+2.3,0,D0+F),P(a1-2.3,0,D0+F),2.45);
+ for(const s of[a0+.1,M,a1-.1])for(const w of[-W,W]){bar(s-.14,s+.14,w-.14,w+.14,-.2,3.75,YL,17,flat);pile(s,w,.24);pile(s,w*.86,.2)}
+ for(const v of[-1,1]){const w=v*W;bar(a0,a1,w-.09,w+.09,F+.98,F+1.12,BL,17,flat);for(let i=0;i<4;i++){const s=mix(a0,a1,i/4),e=mix(a0,a1,(i+1)/4);bar(s+.22,e-.12,w-.03,w+.03,F+.14,F+.84,PL,23,flat);for(let j=1;j<6;j++){const y=F+.14+j*.117;bar(s+.22,e-.12,w-.045,w+.045,y-.012,y+.012,YL,17,flat)}bar(s-.09,s+.09,w-.09,w+.09,F,F+1,YL,17,flat)}
+  wall(a0,a1,min(w,w+v*.12),max(w,w+v*.12),D0+1.8);bar(a0+.4,a1-.4,min(v*2.45,v*2.9),max(v*2.45,v*2.9),F+.4,F+.47,[150,112,72],23,flat);for(const s of[a0+.7,M-1.4,M+1.4,a1-.7])bar(s-.05,s+.05,min(v*2.5,v*2.85),max(v*2.5,v*2.85),F,F+.4,BR,17,flat);
+  for(const s of[a0,a1]){const p=min(v*1.6,v*W),q=max(v*1.6,v*W);bar(s-.05,s+.05,p,q,F+.98,F+1.08,BL,17,flat);bar(s-.03,s+.03,p,q,F+.5,F+.57,BL,17,flat);wall(s-.06,s+.06,p,q,D0+1.8)}bar(a0,a1,w-.08,w+.08,3.5,3.75,BL,17,flat)}
+ roof(a0-.8,a1+.8,4.1,3.7,5.75,1.6);roof(M-2.75,M+2.75,2.15,5.1,6.55,.9);roof(M-2.2,M+2.2,1.45,6.25,7.35);
+ LK.M=P(M,0,D0+F);LK.P=P;
+ for(const[s,v,h,m]of[[M-1.6,1.9,1,1],[M-.8,1.9,-1,2],[M+2.2,-1.9,0,1],[30,.95,.3,2],[190,-.95,.2,1]]){const p=P(s,v,(abs(s-M)<4?D0+F:H(s)));VD.push(Object.assign(newP({m}),{x:p[0],y:p[1],z:p[2],h:atan2(-uz*(v>0?1:-1),ux*(v>0?1:-1))+h*.5,st:'vendor'}))}
+ // the place on the north bank where the bridge, the lake and the mountain are in one picture
+ {let b=null,bd=1e9;for(let k=0;k<px.length-1;k++)if(segC[k]==4){const d=hypot(px[k]+583,pz[k]+2640);if(d<bd){bd=d;b=k}}const x=px[b],z=pz[b];LK.v=[x,terrain(x,z),z];clearing.push([x,z,12]);for(let i=1;i<6;i++)clearing.push([mix(x,LK.M[0],i*.06),mix(z,LK.M[2],i*.06),9]);spot(x,z,9,'enjoy the view (press P for a photo)',()=>{cam.yaw=atan2(LK.M[0]-x,LK.M[2]-z);cam.pit=0;DO.look=time;toast('Kan Thar Yar Bridge, with Mount Zwegabin behind it')},{low:1})}
+ clearing.push([ax,az,12],[bx,bz,12])}
 function doPlaces(){gK=grid(20);const g=new Geo(),S=n=>{const s=D.sights.find(q=>q[0]==n);return[s[1],-s[2]]},spot=(x,z,r,label,fn,o)=>DO.spots.push({x,z,r,label,fn,...o});
  const free=(x,z)=>!roadAt(x,z,1e9,1.6)&&!hitB(x,z,1.6,terrain(x,z)+.4)&&waterAt(x,z)<terrain(x,z)-.3&&abs(terrain(x+2,z)-terrain(x-2,z))<1.2&&abs(terrain(x,z+2)-terrain(x,z-2))<1.2;
  const row=(cx,cz,h,n,gap,kinds,id,depth=10.5)=>{let k=0;for(let r=0;r<2;r++)for(let i=0;i<n;i++){const a=(i-(n-1)/2)*gap,d=(r?1:-1)*depth/2,x=cx+cos(h)*a+sin(h)*d,z=cz-sin(h)*a+cos(h)*d;if(!free(x,z))continue;const kd=kinds[k++%kinds.length],q=stall(g,x,z,r?h+PI:h,kd,k);spot(q[0],q[1],2.3,kd=='cloth'?'look at the woven Karen cloth':kd=='drink'?'buy a snack or a drink':'buy fruit and breakfast',()=>shop(kd,id))}return k};
  // Hpa-An Morning Market and the Night Market
  {const[x,z]=S('Morning Market');DO.nM=row(x,z,.35,6,4.2,['fruit','cloth','drink','fruit','fruit','cloth'],'mk');row(x+6,z+21,.35,5,4.2,['fruit','drink','cloth'],'mk')}
  {const[x,z]=S('Night Market');let b=null;for(let r=0;r<70&&!b;r+=6)for(let a=0;a<12&&!b;a++){const X=x+cos(a*.52)*r,Z=z+sin(a*.52)*r;if([-6,0,6].every(q=>free(X+q,Z+3)&&free(X+q,Z-3)))b=[X,Z]}if(b)row(b[0],b[1],0,4,4.4,['drink','fruit','drink','cloth'],'nm')}
+ G.LK=LK;if(LK.k>=0){const g=new Geo();lakeBridge(g,spot);layers.bld.push(g.up(1))}
  // the lake: vendors where the bridge meets the shore
  {const[x,z]=S('Kan Thar Yar Bridge');let n=0;for(let r=9;r<70&&n<5;r+=4)for(let a=0;a<20&&n<5;a++){const X=x+cos(a*.314)*r,Z=z+sin(a*.314)*r;if(!free(X,Z)||DO.spots.some(s=>hypot(s.x-X,s.z-Z)<6.5))continue;const q=roadAt(X,Z,1e9,9);if(!q||q.d<3.6)continue;const h=atan2(mix(px[q.k],px[q.k+1],.5)-X,mix(pz[q.k],pz[q.k+1],.5)-Z),w=stall(g,X,Z,h,'drink',n);spot(w[0],w[1],2.4,'buy a snack or a drink',()=>shop('drink','lk'));n++}DO.nL=n;
   spot(x,z,16,'wait for the sunrise',()=>waitTo(5.75,'Sunrise over Kan Thar Yar Lake'),{when:()=>hour<5.2||hour>7,low:1})}
@@ -218,7 +252,7 @@ let lakeA=0;function doTick(dt){hour=(hour+dt/60*(hour>19.5||hour<4.8?2.5:1))%24
  if(bub&&((bub.t-=dt)<0||hypot(bub.p.x-me.x,bub.p.z-me.z)>9))bub=null;for(const v of V)if(v.ty==4&&v.park)v.y=(wetAt(v.x,v.z)??v.y)+.04*sin(time*1.5+v.x);
  for(const p of PIER)if(!(car.ty==4&&hypot(car.x-p.x,car.z-p.z)<900)&&!V.some(v=>v.ty==4&&hypot(v.x-p.x,v.z-p.z)<900)&&hypot(p.x-pl.x,p.z-pl.z)>40)V.push({ty:4,tint:[.10,.45,.42],x:p.x,y:p.y,z:p.z,h:p.h,park:true,st:0,spin:0,ix:0,iz:0,ih:0,hit:0,sp:0,up:[0,1,0],f:[sin(p.h),0,cos(p.h)],drv:false,slope:0});
  if(DO.tk>0)return;DO.tk=.3;WF.tick();const sunup=hour>5.55&&hour<7,lk=P('Kan Thar Yar Bridge');if(foot){const y=me.y;if(y<150&&hypot(me.x-DO.zt[0],me.z-DO.zt[2])<2600)DO.climb=true;if(DO.climb&&hypot(me.x-DO.zt[0],me.z-DO.zt[2])<45&&y>DO.zt[1]-25)did('zw1');
-  const s=me.s;if(s&&s.c==2&&lk<420&&waterAt(me.x+14,me.z)+waterAt(me.x-14,me.z)+waterAt(me.x,me.z+14)+waterAt(me.x,me.z-14)>-3e9){lakeA+=me.sp*.3;if(lakeA>60)did('lk1')}
+  const s=me.s;if(s&&(s.c==2||s.br||s.deck)&&lk<420&&waterAt(me.x+14,me.z)+waterAt(me.x-14,me.z)+waterAt(me.x,me.z+14)+waterAt(me.x,me.z-14)>-3e9){lakeA+=me.sp*.3;if(lakeA>60)did('lk1')}
   const k=DO.kt;if(hypot(me.x-k[0],me.z-k[2])<30&&!me.swim&&y>waterAt(me.x,me.z))did('ky1');if(hypot(me.x-k[0],me.z-k[2])<8&&y>k[1]-1)did('ky2');if(DO.kv&&hypot(me.x-DO.kv[0],me.z-DO.kv[2])<6&&y>DO.kv[1]-2)did('kg3')
   const nr=(p,r,h=2.5)=>p&&hypot(me.x-p[0],me.z-p[2])<r&&abs(y-p[1])<h;if(nr(DO.tw,5))did('tw1');if(nr(DO.sw,4))did('yt1');if(nr(DO.bp,3.8))did('bt3');if(DO.lb&&abs(me.x-DO.lb[0])<76&&abs(me.z-DO.lb[1])<50){DO.lbA=(DO.lbA||0)+me.sp*.3;if(DO.lbA>50)did('lb1')}if(DO.monks.some(m=>hypot(me.x-m[0],me.z-m[2])<6)){DO.mkA=(DO.mkA||0)+me.sp*.3;if(DO.mkA>40)did('kt1')}
  }else{DO.climb=false;const p=PIER.find(p=>p.n=='lake');if(car.ty==4&&p&&hypot(car.x-p.x,car.z-p.z)<900){DO.lkA=(DO.lkA||0)+abs(car.sp)*.3;if(DO.lkA>70)did('sd2')}}if(hour>17.3&&hour<18.3&&hypot(pl.x-DO.sy[0],pl.z-DO.sy[1])<120)did('sy2');
