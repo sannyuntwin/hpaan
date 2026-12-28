@@ -33,12 +33,21 @@ New versions arrive by themselves: the app saves the new version when it finds o
 | J | Things to do |
 | P | Take a photo |
 | T | Pass the time (sunrise, morning, afternoon, sunset, night) |
+| Enter | Get directions to the next thing to do |
+| Esc | Menu and settings, or close what is open |
 | M | Open the map; click a place to get directions (orange dots are caves) |
 | C | Change camera; drag the mouse to look around |
 | R | Go back to the road |
 | H / N | Horn / sound on or off |
 
 The start screen shows the touch controls on phones and tablets.
+
+## On the screen
+
+- **Goal card (top):** shows the next thing to do nearby. Go shows the way with an arrow, a distance and a red line on the map.
+- **Menu:** pauses the game. Map, Earth view, camera, time of day, sound, picture quality, how to play, and start again from zero.
+- **Map:** drag, pinch or scroll. Filter by caves, sights, offices, schools, football fields, things to do or places not found yet. A taxi asks before you pay.
+- The game remembers your place, vehicle, time of day, money and progress on the same device.
 
 ## Things to do
 
@@ -104,7 +113,7 @@ blender -b -P build_hpaan.py -- "C:\path\to\hpaan"
 blender -b -P build_hpaan_sights.py -- "C:\path\to\hpaan"
 ```
 
-Pack the files in `game/` into `Hpa-An Drive.html` (needs Python 3). `game.js` holds the world and the driving, `real.js` draws the picture, `do.js` holds the activities, and `textures/` holds the surface images:
+Pack the files in `game/` into `Hpa-An Drive.html` (needs Python 3). `game.js` holds the world and the driving, `real.js` draws the picture, `do.js` holds the activities, `ui.js` holds the menus and the map, and `textures/` holds the surface images:
 
 ```
 python game/pack.py "C:\path\to\hpaan"
