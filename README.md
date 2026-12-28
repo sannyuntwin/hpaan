@@ -49,6 +49,10 @@ The start screen shows the touch controls on phones and tablets.
 - **Map:** drag, pinch or scroll. Filter by caves, sights, offices, schools, football fields, things to do or places not found yet. A taxi asks before you pay.
 - The game remembers your place, vehicle, time of day, money and progress on the same device.
 
+## Language
+
+English and Burmese (မြန်မာ). Choose on the start page or in the menu. All Burmese text is in `game/lang.js`: English on the left, Burmese on the right. To correct a word, change the Burmese part, then run `python game/pack.py .` from the project folder. Village and ward names come from OpenStreetMap.
+
 ## Things to do
 
 There are 32 things to do at 13 places. Press J to see the list.
@@ -113,7 +117,7 @@ blender -b -P build_hpaan.py -- "C:\path\to\hpaan"
 blender -b -P build_hpaan_sights.py -- "C:\path\to\hpaan"
 ```
 
-Pack the files in `game/` into `Hpa-An Drive.html` (needs Python 3). `game.js` holds the world and the driving, `real.js` draws the picture, `do.js` holds the activities, `ui.js` holds the menus and the map, and `textures/` holds the surface images:
+Pack the files in `game/` into `Hpa-An Drive.html` (needs Python 3). `game.js` holds the world and the driving, `real.js` draws the picture, `do.js` holds the activities, `ui.js` holds the menus and the map, `lang.js` holds the Burmese text, and `textures/` holds the surface images:
 
 ```
 python game/pack.py "C:\path\to\hpaan"
