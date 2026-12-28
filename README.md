@@ -11,6 +11,15 @@ A browser game and 3D map of Hpa-An, Kayin State, Myanmar, built from real map a
 
 Everything is inside that one file, so there is nothing to install. It works with a keyboard and mouse, or with touch controls on phones and tablets.
 
+### Install it as an app
+
+On the website, press **Install app** on the start screen. The game gets its own icon, opens full screen and works without internet after the first visit.
+
+- Android and computers (Chrome, Edge): the button installs it.
+- iPhone and iPad: the button shows the steps (Share, then Add to Home Screen).
+
+New versions arrive by themselves: the app saves the new version when it finds one, and uses it the next time it is opened. The app files (icons, `manifest.webmanifest`, `sw.js`) are in `app/`. Vercel copies them beside the game.
+
 ### Keyboard controls
 
 | Key | Action |
@@ -79,6 +88,7 @@ Burmese lettering uses the shapes of Noto Sans Myanmar (SIL Open Font License).
 | `Hpa-An_3D_map.blend` | 3D map for Blender |
 | `Hpa-An_3D_map_with_sights.blend` | Larger 3D map that includes the sights |
 | `sight_pictures/` | Pictures of the map and its sights, including Mount Zwegabin, Kyauk Ka Lat Pagoda and Saddan Cave |
+| `app/` | Icons and files that make the website installable |
 | `game/` | Game source, build scripts and earlier versions |
 | `mapdata/` | OpenStreetMap data and terrain height tiles |
 | `build_hpaan.py`, `build_hpaan_sights.py` | Scripts that build the two Blender maps |

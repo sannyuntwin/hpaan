@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Hpa-An Drive",
+  "short_name": "Hpa-An Drive",
+  "description": "Drive and walk the real streets of Hpa-An, Kayin State, Myanmar.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#1b2622",
+  "theme_color": "#1b2622",
+  "categories": ["games", "travel"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
