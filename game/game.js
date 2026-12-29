@@ -121,7 +121,7 @@ async function moreAreas(){const{NX,NY}=D,ix=x=>round((x-D.X0)/D.dx),iz=z=>round
  const cat=(A,b)=>{const o=new A.constructor(A.length+b.length);o.set(A);o.set(b,A.length);return o};D.BM=cat(D.BM,bm);D.BP=cat(D.BP,bp);D.BI=cat(D.BI,bi)}
 let TREEB=null,treeAt=()=>true;
 async function build(){let caves_=0;
- for(const[n,x,z]of GOVS)D.sights.push([n,x,-z,'gov']);for(const[n,x,z,k]of FAMOUS)D.sights.push([n,x,-z,k]);for(const[n,x,z]of POLICE)D.sights.push([n,x,-z,'gov']);D.sights.push(['Zwekabin Mini Zoo',ZO[0]+60,-ZO[1]-27,'park']);for(const H of HOTELS)D.sights.push([H[0],H[1],-H[2],'hotel']);{const m=D.sights.find(s=>s[0]=='Kayin State Cultural Museum');m[1]=-994;m[2]=2478}{const m=D.sights.find(s=>s[0]=='Kan Thar Yar Bridge');m[1]=-470;m[2]=2615}D.dx=(D.X1-D.X0)/(D.NX-1);D.dy=(D.Y1-D.Y0)/(D.NY-1);HH=new Float32Array(D.H.length);for(let i=0;i<HH.length;i++)HH[i]=D.H[i]/80-60;
+ for(const[n,x,z]of GOVS)D.sights.push([n,x,-z,'gov']);for(const[n,x,z,k]of FAMOUS)D.sights.push([n,x,-z,k]);for(const[n,x,z]of POLICE)D.sights.push([n,x,-z,'gov']);{const s=D.sights.find(s=>s[0]=='Mount Taung Wine');s[1]=11696;s[2]=5290}D.sights.push(['Zwekabin Mini Zoo',ZO[0]+60,-ZO[1]-27,'park']);for(const H of HOTELS)D.sights.push([H[0],H[1],-H[2],'hotel']);{const m=D.sights.find(s=>s[0]=='Kayin State Cultural Museum');m[1]=-994;m[2]=2478}{const m=D.sights.find(s=>s[0]=='Kan Thar Yar Bridge');m[1]=-470;m[2]=2615}D.dx=(D.X1-D.X0)/(D.NX-1);D.dy=(D.Y1-D.Y0)/(D.NY-1);HH=new Float32Array(D.H.length);for(let i=0;i<HH.length;i++)HH[i]=D.H[i]/80-60;
  await moreAreas();const H0=HH.slice();caveSites();
  const X=v=>D.X0+v/4,Zf=v=>-(D.Y0+v/4),Y=v=>v/80-60;
  pondFix();{const g=new Geo();for(let i=0;i<D.WV.length;i+=3)g.v(X(D.WV[i]),Y(D.WV[i+2]),Zf(D.WV[i+1]),0,1,0,4,[80,90,80]);g.i=Array.from(D.WI);wt=new Float32Array(D.WI.length/3*7);
@@ -180,7 +180,7 @@ async function build(){let caves_=0;
  for(const[x,yy,b,h,k]of D.marks){const z=-yy;if(abs(x+330)<62&&abs(z+3528)<50)continue;if(k){const g=chunkGet(bc,x,z),y=terrain(x,z)-3;tower(g,x,y,z);stupa(x,y+37.8,z,10,1);gC.add(x-18,z-18,x+18,z+18,[x,z,13,y+36,h=>towerR(h-y)])}else{stupa(x,b-.5,z,h);gC.add(x-12,z-12,x+12,z+12,[x,z,h*.42,b+h*.6])}}
  for(const[n,x,yy,k]of D.sights){const z=-yy,g=chunkGet(bc,x,z),y=terrain(x,z);
   if(k=='clock')gC.add(x-6,z-7,x+7,z+6,[x+1.5,z-1,3.55,y+19]);
-  if(k=='stupa')stupa(x,y-.5,z,11);
+  if(k=='stupa'&&n!=TWN)stupa(x,y-.5,z,11);
    if(n=='Hpa-An Stadium'){const F=D.fields[0],hw=F[6],W=F.W,SL=26;const ok=s=>{for(let u=-SL-2;u<=SL+2;u+=3)for(let v=hw+5;v<=hw+15;v+=3){const p=W(u,s*v,0);if(hitB(p[0],p[2],1.5,p[1]+1)||roadAt(p[0],p[2],1e9,2)||waterAt(p[0],p[2])>p[1])return false}return true},s=ok(1)?1:ok(-1)?-1:0;G.stand=s;
    if(s){const v0=hw+6,y=max(...[-SL,0,SL].flatMap(u=>[v0,v0+8].map(v=>W(u,s*v,0)[1]))),q=(u,e,v)=>{const p=W(u,s*(v0+v),0);return[p[0],y+e,p[2]]},bx=(u0,e0,a0,u1,e1,a1,m,c)=>{const a=q(u0,e0,a0),b=q(u1,e0,a0),c_=q(u1,e0,a1),d=q(u0,e0,a1),e=q(u0,e1,a0),f=q(u1,e1,a0),i=q(u1,e1,a1),j=q(u0,e1,a1),z_=s>0;for(const P of[[a,b,f,e],[b,c_,i,f],[c_,d,j,i],[d,a,e,j],[e,f,i,j],[d,c_,b,a]])g.poly(z_?P:P.reverse(),m,c)};
     for(let i=0;i<6;i++){bx(-SL,-2.5,1+i*1.1,SL,.55+i*.5,8,0,[186,182,170]);bx(-SL+.5,.55+i*.5,1.45+i*1.1,SL-.5,.72+i*.5,1.95+i*1.1,0,i%2?[196,60,52]:[44,92,160])}bx(-SL,-2.5,7.8,SL,6.6,8.05,0,[222,214,194]);for(let u=-SL;u<=SL;u+=SL/2)bx(u-.12,-2.5,1,u+.12,6.9,1.24,0,[170,172,172]);bx(-SL-1,6.6,-.4,SL+1,6.85,8.6,9,[72,120,104]);
