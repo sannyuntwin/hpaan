@@ -224,11 +224,26 @@ function route(a,b){const N=rep.length,g=new Float64Array(N).fill(Infinity),pr=n
 const car=G.car={x:0,y:0,z:0,h:0,vx:0,vz:0,vy:0,st:0,air:false,up:[0,1,0],f:[0,0,1],roll:0,sp:0,s:null,safe:null,sink:0,slip:0,spin:0},key={};G.key=key;
 function place(k,dir=1){car.x=px[k];car.z=pz[k];car.y=py[k]+.1;const e=segC[k+1]!==undefined&&k+1<px.length&&hypot(px[k+1]-px[k],pz[k+1]-pz[k])<30?k+1:k-1;car.h=e>k?atan2(px[e]-px[k],pz[e]-pz[k]):atan2(px[k]-px[e],pz[k]-pz[e]);car.vx=car.vz=car.vy=car.st=0;car.sink=0;car.prevH=undefined;car.safe=[car.x,car.y,car.z,car.h];if(cam)cam.yaw=car.h}
 function respawn(){const s=car.safe;[car.x,car.y,car.z,car.h]=s;for(let i=V.length-1;i>=0;i--)if(hypot(V[i].x-car.x,V[i].z-car.z)<16)V.splice(i,1);car.y+=.3;car.vx=car.vz=car.vy=0;car.sink=0;car.prevH=undefined;cam.yaw=car.h}
+// ---------- driving help: the car looks ahead along the road and corrects the steering before it would leave it.
+// Several ways to turn are tried in thought, and the one nearest to the player's wish that stays on the road is taken.
+// Under about 16 km/h it lets go, so that one can leave the road, turn round or park.
+const easyOn=()=>SET.easy??(touch?1:0);
+function helpSteer(c,sr,vf){const Y=c.y+2;if(!roadAt(c.x,c.z,Y,6))return null;const H=clamp(vf*1.25,9,34),b=fan_(c.x,c.z,c.h,Y,sr,vf,H,6);
+ // how far the road can be followed, and so how fast one may go now: a sharp corner needs about 20 km/h
+ let on=b.out;if(on>=H&&vf>7){const v2=max(5.5,vf*.6),H2=clamp(vf*vf/9-H*.3,10,60);on+=fan_(b.x,b.z,b.h,Y+H*.12,0,v2,H2,4).out;if(on>=H+H2)on=1e9}
+ return{sr:b.q,top:on>=1e9?99:sqrt(19+8*max(0,on-3.5))}}
+function fan_(X,Z,h0,Y,sr,vf,H,M){const mx_=.62/(1+vf*.05),N=9,lim=12.5/max(vf,1)/max(vf,1),free=abs(sr)<.12;let best=null;
+ for(let i=-M;i<=M;i++){const q=i/M,k=clamp(Math.tan(q*mx_)/2.6,-lim,lim);let cost=(free?.35:1.5)*abs(q-sr),out=H;for(let j=1;j<=N;j++){const s=H*j/N,a=h0-k*s/2,x=X+sin(a)*s,z=Z+cos(a)*s,r=roadAt(x,z,Y+s*.12,.2);if(!r){cost+=1.6*(1.25-j/N);if(out==H)out=s;continue}
+   const w=segW[r.k]/2,e=max(0,r.d-(w-1.25));cost+=e*.22;
+   // keep to the right half of a two-way road
+   if(w>2.6){const dx=px[r.k+1]-px[r.k],dz=pz[r.k+1]-pz[r.k],l=hypot(dx,dz)||1,h=h0-k*s,al=(sin(h)*dx+cos(h)*dz)/l;if(abs(al)>.7){const sd=((x-px[r.k])*-cos(h)+(z-pz[r.k])*sin(h))-((x-px[r.k])*dx+(z-pz[r.k])*dz)/l*((-cos(h)*dx+sin(h)*dz)/l);cost+=(free?.05:.012)*min(3,abs(sd-min(w*.45,2.2)))}}}
+  if(!best||cost<best.cost)best={cost,q,out,k}}
+ const a=h0-best.k*H/2;best.x=X+sin(a)*H;best.z=Z+cos(a)*H;best.h=h0-best.k*H;return best}
 function step(dt){const c=car;if(c.ty==4){boatStep(c,dt);return}if(c.sink>0){c.sink+=dt;c.y-=dt*.9;if(c.sink>1.6){respawn();toast('Pulled out of the water')}return}
- const K=foot?NOK:key,T=VT[c.ty],th=(K.w?1:0)-(K.s?1:0),sr=clamp((K.d?1:0)-(K.a?1:0)+(K.sx||0),-1,1),hb=K.hb||foot,fx=sin(c.h),fz=cos(c.h),rx=-fz,rz=fx;let vf=c.vx*fx+c.vz*fz,vr=c.vx*rx+c.vz*rz;
+ const K=foot?NOK:key,T=VT[c.ty],th=(K.w?1:0)-(K.s?1:0),sr0=clamp((K.d?1:0)-(K.a?1:0)+(K.sx||0),-1,1),hb=K.hb||foot,fx=sin(c.h),fz=cos(c.h),rx=-fz,rz=fx;let vf=c.vx*fx+c.vz*fz,vr=c.vx*rx+c.vz*rz,sr=sr0,ease=0;if(!foot&&!hb&&!c.air&&easyOn()&&vf>4.2){if((c.hn=(c.hn||0)+1)%4==1||!c.hp)c.hp=helpSteer(c,sr0,vf);if(c.hp){const g=clamp((vf-4.2)/3,0,1);c.hs=mix(c.hs??sr0,c.hp.sr,min(1,14*dt));sr=mix(sr0,c.hs,g);ease=vf>c.hp.top?min(1,(vf-c.hp.top)*.6)*g:0}}else{c.hp=null;c.hs=sr0}
  const s=surface(c.x,c.z,c.y),cl=s.c,grip=cl<3?9:cl<5?5:4.2,wo=foot?0:((c.ow=(c.ow||0)+1)%4==1&&offWheels(c),c.off||0),mx=mix(min(T.mx,cl<2?44:cl==2?38:24),[12,13,11,8.5][c.ty],wo);
  const tg=sr*.62/(1+abs(vf)*.05);c.st+=clamp(tg-c.st,-3.2*dt,3.2*dt);
- if(!c.air){let a=0;if(th>0)a=vf<-.5?15:T.a*max(0,1-vf/mx);else if(th<0)a=vf>.6?-16:-5*max(0,1+vf/9);const d=.5+abs(vf)*.04+(abs(vf)>mx?6:0)+(hb?6.5:0)+(th?0:1.1);const sl=c.f[1];if(th>0&&wo>.6&&sl>.42&&vf>-1)a*=.3;a-=9.8*sl*.8;vf+=a*dt;const q=d*dt;if(abs(vf)<q&&!th)vf=0;else vf-=Math.sign(vf)*min(q,abs(vf));
+ if(!c.air){let a=0;if(th>0)a=vf<-.5?15:T.a*max(0,1-vf/mx);else if(th<0)a=vf>.6?-16:-5*max(0,1+vf/9);const d=.5+abs(vf)*.04+(abs(vf)>mx?6:0)+(hb?6.5:0)+(th?0:1.1);if(ease)a=min(a,-13*ease);const sl=c.f[1];if(th>0&&wo>.6&&sl>.42&&vf>-1)a*=.3;a-=9.8*sl*.8;vf+=a*dt;const q=d*dt;if(abs(vf)<q&&!th)vf=0;else vf-=Math.sign(vf)*min(q,abs(vf));
   let yr=vf*Math.tan(c.st)/2.6;const lim=(cl<3?12.5:8)/max(abs(vf),1);yr=clamp(yr,-lim,lim)*(hb&&abs(vf)>4?1.55:1);c.h-=yr*dt;if(wo&&c.pull&&vf>4)c.h-=c.pull*.035*min(1,vf/12)*dt;const g=exp(-(hb?1.5:grip)*dt);
   const nx=sin(c.h),nz=cos(c.h);c.vx=fx*vf+rx*vr;c.vz=fz*vf+rz*vr;vf=c.vx*nx+c.vz*nz;vr=(c.vx*-nz+c.vz*nx)*g;c.vx=nx*vf-nz*vr;c.vz=nz*vf+nx*vr;c.slip=abs(vr);c.roll=c.ty==2?0:mix(c.roll,clamp(yr*vf*.006,-.07,.07),min(1,8*dt));c.lean=mix(c.lean||0,c.ty==2?clamp(-yr*vf*.075,-.6,.6):0,min(1,7*dt))}
  const ox=c.x,oz=c.z;c.x+=c.vx*dt;c.z+=c.vz*dt;const FX=sin(c.h),FZ=cos(c.h);
