@@ -20,6 +20,8 @@ On the website, press **Install app** on the start screen. The game gets its own
 
 New versions arrive by themselves: the app saves the new version when it finds one, and uses it the next time it is opened. The app files (icons, `manifest.webmanifest`, `sw.js`) are in `app/`. Vercel copies them beside the game.
 
+The website uses the `web/` folder: a small page and its big files, so that it opens fast. `game/pack.py` writes both `web/` and `Hpa-An Drive.html` (the one-file version for a double click). Always push the whole `web/` folder.
+
 ### Keyboard controls
 
 | Key | Action |
