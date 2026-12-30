@@ -12,4 +12,7 @@ for(var k in A)L.n+=A[k][1];
 // the map comes first: the town is already being built while the rest arrives
 var W=Promise.all(['data','areas'].map(function(k){return L.f[k]=pull(k,true)}));W.catch(function(){});
 Object.keys(A).forEach(function(k){if(!L.f[k]){L.f[k]=W.then(function(){return pull(k,true)});L.f[k].catch(function(){})}});
+// then the fine pictures, while the town is being built
+var h=window.matchMedia&&matchMedia('(pointer:coarse)').matches?'texmd':'texhi';
+Promise.all(Object.keys(A).map(function(k){return L.f[k]})).then(function(){L.hi=[h,pull(h,false)];L.hi[1].catch(function(){L.hi=null})}).catch(function(){});
 return L})();
