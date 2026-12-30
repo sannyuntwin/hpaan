@@ -43,5 +43,6 @@ F['texlo']=rb('textures/lo.bin');L={k:['/'+put(k,'bin',v),len(v)] for k,v in F.i
 M={k:['/'+put(k,'bin',v),len(v)] for k,v in {'texmd':rb('textures/md.bin'),'texhi':pictures('textures')}.items()}
 load='<script>'+r('loader.js').replace('@@FIRST@@',json.dumps(L)).replace('@@LATER@@',json.dumps(M))+'</script>'
 web=T.replace('@@BG@@','/'+put('start','jpg',bg)).replace('<!--@@LOADER@@-->',load).replace('<!--@@FILES@@-->','').replace('@@JS@@',js)
+web=web.replace("VER=''","VER='"+hashlib.sha256(web.encode()).hexdigest()[:10]+"'",1)
 open(W+'/index.html','w',encoding='utf8',newline='\n').write(web)
 print(len(one),'web first',sum(v[1] for v in L.values())+len(z(web.encode())),'later',{k:v[1] for k,v in M.items()},'page',len(z(web.encode())),{k:v[1] for k,v in L.items()})

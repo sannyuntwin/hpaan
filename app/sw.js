@@ -1,10 +1,20 @@
 // Keeps the game on the phone, so the app opens fast and works without internet.
-// When a new version is online, it is saved quietly and used the next time the game opens.
+// When a new version is online, it is saved quietly. The game then opens it by itself (see template.html).
 const STORE = 'hpaan-2', SMALL = ['/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 const tag = r => (r.headers.get('etag') || r.headers.get('last-modified') || '').replace(/^W\//, '');
 // the big files that a page needs: their names are written in the page, and change when their content changes
 const files = async r => [...new Set((await r.clone().text()).match(/\/a\/[a-z]+\.[0-9a-f]{10}\.[a-z]+/g) || [])];
 const LATER = /\/a\/tex(md|hi)\./;
+
+// the page tells which version it is; an app that was only hidden can still be an old one
+self.addEventListener('message', e => {
+  if (!e.data || !e.data.look) return;
+  e.waitUntil((async () => {
+    await lookForNew();
+    const r = await (await caches.open(STORE)).match('/'), m = r && (await r.text()).match(/VER='([0-9a-f]{10})'/);
+    if (m && m[1] !== e.data.look && e.source) e.source.postMessage('new-version');
+  })());
+});
 
 // saves the files first and the page last, so that a saved page always has its files
 async function keep(c, r) {
@@ -56,5 +66,5 @@ self.addEventListener('fetch', e => {
     if (big && r.ok && r.status === 200) { const copy = r.clone(); e.waitUntil(c.put(u.pathname, copy).catch(() => {})); }
     return r;
   })());
-  if (page) e.waitUntil(new Promise(r => setTimeout(r, 4000)).then(lookForNew));
+  if (page) e.waitUntil(new Promise(r => setTimeout(r, 600)).then(lookForNew));
 });
