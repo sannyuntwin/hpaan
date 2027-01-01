@@ -39,8 +39,8 @@ W=R+'/web';os.makedirs(W+'/a',exist_ok=True)
 for f in glob.glob(glob.escape(W)+'/a/*'):os.remove(f)
 def put(name,ext,b):
     n=f'a/{name}.{hashlib.sha256(b).hexdigest()[:10]}.{ext}';open(f'{W}/{n}','wb').write(b);return n
-F['texlo']=rb('textures/lo.bin');L={k:['/'+put(k,'bin',v),len(v)] for k,v in F.items()}
-M={k:['/'+put(k,'bin',v),len(v)] for k,v in {'texmd':rb('textures/md.bin'),'texhi':pictures('textures')}.items()}
+PPL=F.pop('ppl');F['texlo']=rb('textures/lo.bin');L={k:['/'+put(k,'bin',v),len(v)] for k,v in F.items()}
+M={k:['/'+put(k,'bin',v),len(v)] for k,v in {'ppl':PPL,'texmd':rb('textures/md.bin'),'texhi':pictures('textures')}.items()}
 load='<script>'+r('loader.js').replace('@@FIRST@@',json.dumps(L)).replace('@@LATER@@',json.dumps(M))+'</script>'
 web=T.replace('@@BG@@','/'+put('start','jpg',bg)).replace('<!--@@LOADER@@-->',load).replace('<!--@@FILES@@-->','').replace('@@JS@@',js)
 web=web.replace("VER=''","VER='"+hashlib.sha256(web.encode()).hexdigest()[:10]+"'",1)

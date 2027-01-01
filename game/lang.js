@@ -1,6 +1,6 @@
 // ---------- English and Burmese. The game is written in English; this turns every text on the screen into Burmese.
 // To correct a translation, change the Burmese text on the right side.
-var MY={
+var MY={'Find a place':'နေရာ ရှာမယ်','No place has this name':'ဒီနာမည်နဲ့ နေရာ မရှိပါ',
 // start, menu
 'Drive and walk the real streets of Hpa-An. Find the caves, climb Mount Zwegabin and take a boat to the bats at dusk.':'ဘားအံမြို့ရဲ့ လမ်းအစစ်တွေပေါ်မှာ ကားမောင်းပါ၊ လမ်းလျှောက်ပါ။ ဂူတွေကို ရှာပါ၊ ဇွဲကပင်တောင်ကို တက်ပါ၊ နေဝင်ချိန်မှာ လင်းနို့တွေကို ကြည့်ဖို့ လှေစီးပါ။',
 'Best played with the phone sideways.':'ဖုန်းကို အလျားလိုက် ကိုင်ပြီး ကစားရင် ပိုကောင်းပါတယ်။','Loading Hpa-An…':'ဘားအံမြို့ကို ဖွင့်နေသည်…','Start driving':'စတင်မောင်းမယ်','Continue':'ဆက်ကစားမယ်','How to play':'ကစားနည်း','Install app':'App ထည့်မယ်','Could not start':'ဖွင့်လို့ မရပါ',
