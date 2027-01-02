@@ -181,6 +181,7 @@ body.play #credit{display:none}#mbox:after{content:"© OpenStreetMap, Microsoft,
 <div id="how"></div>
 <script>var FNT=Promise.race([Promise.all(['400 20px Poppins','700 20px Poppins','700 20px HNum'].map(f=>document.fonts.load(f,'Aa1')).concat(['400','700'].map(w=>document.fonts.load(w+' 20px "Noto Sans Myanmar"','\u1018\u102C')))),new Promise(r=>setTimeout(r,2500))]).catch(()=>0)</script>
 <script>/*@@LANG@@*/</script>
+<script>/*@@THREE@@*/</script>
 <script>
 // the start button can be pressed while the game is still loading
 document.getElementById('early').onclick=function(){if(this.on_)return;this.on_=1;this.className='on';this.textContent='Starting soon…';try{phoneStart()}catch(e){}};

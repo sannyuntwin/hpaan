@@ -143,7 +143,7 @@ async function build(){let caves_=0;await FNT;
    for(let q=0;q<ys.length-1;q++)for(let p=0;p<xs.length-1;p++){const a=id(xs[p],ys[q]),b=id(xs[p+1],ys[q]),c=id(xs[p+1],ys[q+1]),d=id(xs[p],ys[q+1]);gi.push(a,b,c,a,c,d)}
    const sk=(a,b)=>gi.push(a,b,rim.get(b),a,rim.get(b),rim.get(a));for(let p=0;p<xs.length-1;p++){sk(id(xs[p],0),id(xs[p+1],0));sk(id(xs[p],h),id(xs[p+1],h))}for(let q=0;q<ys.length-1;q++){sk(id(0,ys[q]),id(0,ys[q+1]));sk(id(w,ys[q]),id(w,ys[q+1]))}cnt.push([s0,gi.length-s0])}
   row.push({lod:cnt,c:g.lo.map((a,i)=>(a+g.hi[i])/2),r:hypot(...g.lo.map((a,i)=>(g.hi[i]-a)/2))})}
-  const m=g.i.length;for(const v of i4)g.i.push(v);const o=g.up();for(const t of row){t.lod[1][0]+=m;t.vao=o.vao;layers.ter.push(t)}}
+  const m=g.i.length;for(const v of i4)g.i.push(v);const o=g.up();for(const t of row){t.lod[1][0]+=m;t.vao=o.vao;t.src=o;layers.ter.push(t)}}
  await tick();
 
  for(const q of CV){const w=waterAt(q.x-q.ux*8,q.z-q.uz*8);if(w>q.y-.3)q.y=w+.3}

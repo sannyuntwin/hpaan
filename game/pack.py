@@ -31,7 +31,7 @@ def sculptures():
     h=json.dumps(head,separators=(',',':')).encode();return len(h).to_bytes(4,'little')+h+body
 js=r('game.js').replace('/*@@REAL@@*/',r('real.js')).replace('/*@@DO@@*/',do).replace('/*@@UI@@*/',r('ui.js'))
 F={'data':rb('data.bin'),'areas':rb('areas.bin'),'ani':z(sculptures()),'ppl':z(rb('people.bin'))}
-T=r('template.html').replace('/*@@LANG@@*/',r('lang.js'));T=re.sub(r'@@F:([a-z0-9-]+)@@',lambda m:'data:font/woff2;base64,'+base64.b64encode(rb('fonts/'+m[1]+'.woff2')).decode(),T);bg=rb('textures/start.jpg');b64=lambda b:base64.b64encode(b).decode()
+T=r('template.html').replace('/*@@LANG@@*/',r('lang.js')).replace('/*@@THREE@@*/',r('three.min.js'));T=re.sub(r'@@F:([a-z0-9-]+)@@',lambda m:'data:font/woff2;base64,'+base64.b64encode(rb('fonts/'+m[1]+'.woff2')).decode(),T);bg=rb('textures/start.jpg');b64=lambda b:base64.b64encode(b).decode()
 one=T.replace('@@BG@@','data:image/jpeg;base64,'+b64(bg)).replace('<!--@@LOADER@@-->','').replace('<!--@@FILES@@-->','\n'.join(f'<script id="{k}" type="application/octet-stream">{b64(v)}</script>' for k,v in {**F,'tex':pictures('textures')}.items())).replace('@@JS@@',js)
 open(R+'/Hpa-An Drive.html','w',encoding='utf8',newline='\n').write(one)
 # the website: every file has a mark of its content in its name, so browsers can keep it until it changes
