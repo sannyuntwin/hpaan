@@ -130,7 +130,7 @@ async function moreAreas(){const{NX,NY}=D,ix=x=>round((x-D.X0)/D.dx),iz=z=>round
  {const W=dv.getUint32(tm,true),H=dv.getUint32(tm+4,true),x0=dv.getFloat64(tm+8,true),dx=dv.getFloat64(tm+16,true),y0=dv.getFloat64(tm+24,true),dy=dv.getFloat64(tm+32,true),st=W+7>>3,t0=tm+40;TREEB=u.slice(t0,t0+Math.ceil(W*H/8));treeAt=(x,z)=>{const i=floor((x/106536+97.64-x0)/dx),j=floor((16.8575-z/110660-y0)/dy);if(i<0||j<0||i>=W||j>=H)return false;const k=j*W+i;return(TREEB[k>>3]>>(7-(k&7))&1)==1}}
  const cat=(A,b)=>{const o=new A.constructor(A.length+b.length);o.set(A);o.set(b,A.length);return o};D.BM=cat(D.BM,bm);D.BP=cat(D.BP,bp);D.BI=cat(D.BI,bi)}
 let TREEB=null,treeAt=()=>true;
-async function build(){let caves_=0;
+async function build(){let caves_=0;await FNT;
  for(const[n,x,z]of GOVS)D.sights.push([n,x,-z,'gov']);for(const[n,x,z,k]of FAMOUS)D.sights.push([n,x,-z,k]);for(const[n,x,z]of POLICE)D.sights.push([n,x,-z,'gov']);{const s=D.sights.find(s=>s[0]=='Mount Taung Wine');s[1]=11696;s[2]=5290}D.sights.push(['Zwekabin Mini Zoo',ZO[0]+60,-ZO[1]-27,'park']);for(const H of HOTELS)D.sights.push([H[0],H[1],-H[2],'hotel']);{const m=D.sights.find(s=>s[0]=='Kayin State Cultural Museum');m[1]=-994;m[2]=2478}{const m=D.sights.find(s=>s[0]=='Kan Thar Yar Bridge');m[1]=-470;m[2]=2615}D.dx=(D.X1-D.X0)/(D.NX-1);D.dy=(D.Y1-D.Y0)/(D.NY-1);HH=new Float32Array(D.H.length);for(let i=0;i<HH.length;i++)HH[i]=D.H[i]/80-60;
  await moreAreas();const H0=HH.slice();caveSites();
  const X=v=>D.X0+v/4,Zf=v=>-(D.Y0+v/4),Y=v=>v/80-60;
